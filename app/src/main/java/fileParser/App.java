@@ -9,7 +9,7 @@ import java.util.List;
 public class App {
     public static void main(String[] args) {
         try {
-            FileParser parser = SwiftParser.fromArgs(args);
+            SwiftParser parser = SwiftParser.fromArgs(args);
             List<String> foundLines = parser.parse();
             for (String line : foundLines) {
                 System.out.println(line);
