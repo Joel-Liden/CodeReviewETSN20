@@ -13,7 +13,7 @@ public class SwiftParser implements FileParser {
     private File inputFile;
 
     public static SwiftParser fromArgs(String[] args) throws IllegalArgumentException, FileNotFoundException {
-        if (args.length != 5 || !args[0].equals("search")) {
+        if (args.length != 3 || !args[0].equals("search")) {
             throw new IllegalArgumentException();
         }
         
@@ -53,7 +53,7 @@ public class SwiftParser implements FileParser {
         while (scanner.hasNextLine()) {
             String line = scanner.nextLine();
             boolean isMatch = Arrays.asList(line.split(" ")).contains(pattern);
-            if (!isMatch) {
+            if (isMatch) {
                 matchedLines.add(line);
             }
         }
